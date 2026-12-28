@@ -8,6 +8,7 @@ export interface Product {
   amazonUrl?: string;
   isComingSoon?: boolean;
   contactOrder?: boolean;
+  rxOnly?: boolean;
   tag?: string;
   subtitle?: string;
   composition?: string;
@@ -19,6 +20,7 @@ export interface Product {
   species?: string;
   indications?: string[];
   keyFeatures?: string[];
+  featureDetails?: { title: string; description: string }[];
 }
 
 export const ALL_PRODUCTS: Product[] = [
@@ -171,8 +173,8 @@ export const ALL_PRODUCTS: Product[] = [
     name: "WUNCEF-100 DT",
     category: "ORAL CARE & ANTIBIOTICS",
     image: "/images/product-wuncef-100-dt.jpg",
-    infoSheetImage: "/images/info-wuncef-100-dt.jpg",
     contactOrder: true,
+    rxOnly: true,
     subtitle: "Cefpodoxime Proxetil Dispersible Tablets 100 mg for bacterial infections in dogs & cats.",
     strength: "100 mg per tablet",
     dosageForm: "Dispersible Tablets",
@@ -188,11 +190,23 @@ export const ALL_PRODUCTS: Product[] = [
       "Wound-Associated Infections",
       "Skin Abscesses"
     ],
-    keyFeatures: [
-      "Broad-Spectrum Antibacterial Activity — active against susceptible Gram-positive and Gram-negative bacteria",
-      "Bactericidal Action — inhibits bacterial cell wall synthesis, resulting in the destruction of susceptible bacteria",
-      "Third-Generation Cephalosporin — beta-lactam antibiotic belonging to the third-generation cephalosporin class",
-      "Convenient Oral Administration — dispersible tablet formulation facilitates convenient oral administration"
+    featureDetails: [
+      {
+        title: "Broad-Spectrum Antibacterial Activity",
+        description: "Active against a range of susceptible Gram-positive and Gram-negative bacteria."
+      },
+      {
+        title: "Bactericidal Action",
+        description: "Inhibits bacterial cell wall synthesis, resulting in the destruction of susceptible bacteria."
+      },
+      {
+        title: "Third-Generation Cephalosporin",
+        description: "A beta-lactam antibiotic belonging to the third-generation cephalosporin class."
+      },
+      {
+        title: "Convenient Oral Administration",
+        description: "Dispersible tablet formulation facilitates convenient oral administration."
+      }
     ],
     isComingSoon: false
   },
@@ -201,8 +215,8 @@ export const ALL_PRODUCTS: Product[] = [
     name: "WUNCEF-200",
     category: "ORAL CARE & ANTIBIOTICS",
     image: "/images/product-wuncef-200.jpg",
-    infoSheetImage: "/images/info-wuncef-200.jpg",
     contactOrder: true,
+    rxOnly: true,
     subtitle: "Cefpodoxime Proxetil Tablets I.P. 200 mg for bacterial infections in dogs & cats.",
     strength: "200 mg per tablet",
     dosageForm: "Oral Tablets",
@@ -218,17 +232,31 @@ export const ALL_PRODUCTS: Product[] = [
       "Wound-Associated Infections",
       "Skin Abscesses"
     ],
-    keyFeatures: [
-      "Broad-Spectrum Antibacterial Activity — active against susceptible Gram-positive and Gram-negative bacteria",
-      "Bactericidal Action — inhibits bacterial cell wall synthesis, resulting in the destruction of susceptible bacteria",
-      "Third-Generation Cephalosporin — beta-lactam antibiotic belonging to the third-generation cephalosporin class",
-      "Convenient Oral Administration — oral tablet formulation for convenient administration"
+    featureDetails: [
+      {
+        title: "Broad-Spectrum Antibacterial Activity",
+        description: "Active against a range of susceptible Gram-positive and Gram-negative bacteria."
+      },
+      {
+        title: "Bactericidal Action",
+        description: "Inhibits bacterial cell wall synthesis, resulting in the destruction of susceptible bacteria."
+      },
+      {
+        title: "Third-Generation Cephalosporin",
+        description: "A beta-lactam antibiotic belonging to the third-generation cephalosporin class."
+      },
+      {
+        title: "Convenient Oral Administration",
+        description: "Oral tablet formulation for convenient administration."
+      }
     ],
     isComingSoon: false
   }
 ];
 
 export const NEW_LAUNCHES: Product[] = [
+  ALL_PRODUCTS[6], // WUNCEF-100 DT
+  ALL_PRODUCTS[7], // WUNCEF-200
   ALL_PRODUCTS[3], // WUNCEF Dry Syrup
   ALL_PRODUCTS[4], // CHLOX Spray
   ALL_PRODUCTS[5], // PORXOLYN-20 Oral Suspension

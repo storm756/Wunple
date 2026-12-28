@@ -223,40 +223,85 @@ export default async function ProductDetailPage({ params }: Props) {
               )}
 
               {/* Key Features & Benefits */}
-              {product.keyFeatures && (
+              {(product.featureDetails || product.keyFeatures) && (
                 <div className="detail-card">
                   <h3 className="detail-card-title">Why Choose {product.name}?</h3>
                   <p className="detail-card-desc">
                     Engineered for high therapeutic efficacy, safety, and ease of administration:
                   </p>
-                  <ul className="detail-checklist">
-                    {product.keyFeatures.map((feat, i) => (
-                      <li key={i}>
-                        <span className="check-bullet">★</span>
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {product.featureDetails ? (
+                    <ul className="detail-checklist detail-checklist-rich">
+                      {product.featureDetails.map((feat, i) => (
+                        <li key={i}>
+                          <span className="check-bullet">★</span>
+                          <div>
+                            <strong className="feature-detail-title">{feat.title}</strong>
+                            <p className="feature-detail-desc">{feat.description}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <ul className="detail-checklist">
+                      {product.keyFeatures!.map((feat, i) => (
+                        <li key={i}>
+                          <span className="check-bullet">★</span>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               )}
             </div>
 
-            {/* Product Information Sheet Graphic */}
-            {product.infoSheetImage && (
-              <div className="product-info-sheet-card">
-                <h3 className="detail-card-title">Product Information Sheet</h3>
-                <p className="detail-card-desc">
-                  Official veterinary reference sheet for {product.name}.
-                </p>
-                <div className="product-info-sheet-media">
-                  <Image
-                    src={product.infoSheetImage}
-                    alt={`${product.name} Product Information Sheet`}
-                    width={960}
-                    height={1280}
-                    className="product-info-sheet-img"
-                  />
+            {/* Structured HTML Product Information Sheet (SEO-friendly, selectable text) */}
+            {product.rxOnly && (
+              <div className="product-info-sheet-card product-datasheet-text">
+                <div className="datasheet-header">
+                  <div>
+                    <span className="datasheet-eyebrow">Official Veterinary Reference</span>
+                    <h3 className="detail-card-title">Product Information</h3>
+                  </div>
+                  <span className="datasheet-rx-badge">R<sub>x</sub> · For Veterinary Use Only</span>
                 </div>
+
+                <dl className="datasheet-grid">
+                  <div className="datasheet-item">
+                    <dt>Brand Name</dt>
+                    <dd>{product.name}</dd>
+                  </div>
+                  {product.composition && (
+                    <div className="datasheet-item">
+                      <dt>Composition</dt>
+                      <dd>{product.composition}</dd>
+                    </div>
+                  )}
+                  {product.strength && (
+                    <div className="datasheet-item">
+                      <dt>Strength</dt>
+                      <dd>{product.strength}</dd>
+                    </div>
+                  )}
+                  {product.packSize && (
+                    <div className="datasheet-item">
+                      <dt>Pack Size</dt>
+                      <dd>{product.packSize}</dd>
+                    </div>
+                  )}
+                  {product.route && (
+                    <div className="datasheet-item">
+                      <dt>Route of Administration</dt>
+                      <dd>{product.route}</dd>
+                    </div>
+                  )}
+                  {product.dosage && (
+                    <div className="datasheet-item">
+                      <dt>Dosage</dt>
+                      <dd>{product.dosage}</dd>
+                    </div>
+                  )}
+                </dl>
               </div>
             )}
 
