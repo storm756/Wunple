@@ -128,6 +128,18 @@ export default async function ProductDetailPage({ params }: Props) {
                       <strong className="spec-value">{product.packSize}</strong>
                     </div>
                   )}
+                  {product.route && (
+                    <div className="spec-row">
+                      <span className="spec-label">Route:</span>
+                      <strong className="spec-value">{product.route}</strong>
+                    </div>
+                  )}
+                  {product.dosage && (
+                    <div className="spec-row">
+                      <span className="spec-label">Dosage:</span>
+                      <strong className="spec-value">{product.dosage}</strong>
+                    </div>
+                  )}
                   {product.species && (
                     <div className="spec-row">
                       <span className="spec-label">Target Species:</span>
@@ -228,6 +240,25 @@ export default async function ProductDetailPage({ params }: Props) {
                 </div>
               )}
             </div>
+
+            {/* Product Information Sheet Graphic */}
+            {product.infoSheetImage && (
+              <div className="product-info-sheet-card">
+                <h3 className="detail-card-title">Product Information Sheet</h3>
+                <p className="detail-card-desc">
+                  Official veterinary reference sheet for {product.name}.
+                </p>
+                <div className="product-info-sheet-media">
+                  <Image
+                    src={product.infoSheetImage}
+                    alt={`${product.name} Product Information Sheet`}
+                    width={960}
+                    height={1280}
+                    className="product-info-sheet-img"
+                  />
+                </div>
+              </div>
+            )}
 
             {/* Back link */}
             <div className="back-link-center">

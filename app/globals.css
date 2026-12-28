@@ -3254,6 +3254,31 @@ next-route-announcer {
   font-weight: 800;
 }
 
+.product-info-sheet-card {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.product-info-sheet-media {
+  max-width: 720px;
+  margin: 0 auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  background: #ffffff;
+}
+
+.product-info-sheet-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .back-link-center {
   text-align: center;
 }
@@ -3576,6 +3601,10 @@ next-route-announcer {
   .spotlight-grid,
   .product-details-grid {
     grid-template-columns: 1fr;
+  }
+
+  .product-info-sheet-card {
+    padding: 20px 14px;
   }
 
   .catalogue-inquiry-box {

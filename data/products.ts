@@ -4,6 +4,7 @@ export interface Product {
   category: "PET CARE" | "SPOT ON CARE" | "ANTIFUNGAL & ANTIBACTERIAL SPRAY" | "ORAL CARE & ANTIBIOTICS" | "ORAL SUSPENSION";
   image: string;
   bannerImage?: string;
+  infoSheetImage?: string;
   amazonUrl?: string;
   isComingSoon?: boolean;
   contactOrder?: boolean;
@@ -12,6 +13,8 @@ export interface Product {
   composition?: string;
   strength?: string;
   dosageForm?: string;
+  route?: string;
+  dosage?: string;
   packSize?: string;
   species?: string;
   indications?: string[];
@@ -160,6 +163,66 @@ export const ALL_PRODUCTS: Product[] = [
       "Palatable oral liquid allows accurate dosage administration",
       "High bioavailability for stubborn fungal dermatoses",
       "Veterinary use only"
+    ],
+    isComingSoon: false
+  },
+  {
+    id: "wuncef-100-dt",
+    name: "WUNCEF-100 DT",
+    category: "ORAL CARE & ANTIBIOTICS",
+    image: "/images/product-wuncef-100-dt.jpg",
+    infoSheetImage: "/images/info-wuncef-100-dt.jpg",
+    contactOrder: true,
+    subtitle: "Cefpodoxime Proxetil Dispersible Tablets 100 mg for bacterial infections in dogs & cats.",
+    strength: "100 mg per tablet",
+    dosageForm: "Dispersible Tablets",
+    route: "Oral",
+    dosage: "5–10 mg/kg body weight, once daily, or as directed by the Veterinarian.",
+    packSize: "10 × 10 Tablets",
+    species: "Dogs & Cats",
+    composition: "Cefpodoxime Proxetil equivalent to Cefpodoxime 100 mg",
+    indications: [
+      "Bacterial Skin Infections",
+      "Superficial Pyoderma",
+      "Skin and Soft Tissue Infections",
+      "Wound-Associated Infections",
+      "Skin Abscesses"
+    ],
+    keyFeatures: [
+      "Broad-Spectrum Antibacterial Activity — active against susceptible Gram-positive and Gram-negative bacteria",
+      "Bactericidal Action — inhibits bacterial cell wall synthesis, resulting in the destruction of susceptible bacteria",
+      "Third-Generation Cephalosporin — beta-lactam antibiotic belonging to the third-generation cephalosporin class",
+      "Convenient Oral Administration — dispersible tablet formulation facilitates convenient oral administration"
+    ],
+    isComingSoon: false
+  },
+  {
+    id: "wuncef-200",
+    name: "WUNCEF-200",
+    category: "ORAL CARE & ANTIBIOTICS",
+    image: "/images/product-wuncef-200.jpg",
+    infoSheetImage: "/images/info-wuncef-200.jpg",
+    contactOrder: true,
+    subtitle: "Cefpodoxime Proxetil Tablets I.P. 200 mg for bacterial infections in dogs & cats.",
+    strength: "200 mg per tablet",
+    dosageForm: "Oral Tablets",
+    route: "Oral",
+    dosage: "5–10 mg/kg body weight, orally, once daily, or as directed by the Veterinarian.",
+    packSize: "10 × 10 Tablets",
+    species: "Dogs & Cats",
+    composition: "Cefpodoxime Proxetil equivalent to Cefpodoxime 200 mg",
+    indications: [
+      "Bacterial Skin Infections",
+      "Superficial Pyoderma",
+      "Skin and Soft Tissue Infections",
+      "Wound-Associated Infections",
+      "Skin Abscesses"
+    ],
+    keyFeatures: [
+      "Broad-Spectrum Antibacterial Activity — active against susceptible Gram-positive and Gram-negative bacteria",
+      "Bactericidal Action — inhibits bacterial cell wall synthesis, resulting in the destruction of susceptible bacteria",
+      "Third-Generation Cephalosporin — beta-lactam antibiotic belonging to the third-generation cephalosporin class",
+      "Convenient Oral Administration — oral tablet formulation for convenient administration"
     ],
     isComingSoon: false
   }
